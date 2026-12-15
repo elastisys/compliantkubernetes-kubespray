@@ -1,0 +1,15 @@
+---
+- name: Fix routing issue
+  hosts: bastion
+  become: true
+  tasks:
+    - name: Add override for dhcp
+      ansible.builtin.template:
+        dest: /etc/netplan/90-override-dhcp.yaml
+        src: 90-override-dhcp.yaml.j2
+        mode: 0600
+      notify: Restart netplan
+
+  handlers:
+    - name: Restart netplan
+      ansible.builtin.command: "netplan apply"

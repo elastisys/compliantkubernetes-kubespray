@@ -1,0 +1,6 @@
+network:
+  version: 2
+  ethernets:
+    {{ dhcp_override_interface }}:
+      dhcp4-overrides:
+        use-routes: false
