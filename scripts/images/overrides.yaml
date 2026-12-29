@@ -1,0 +1,12 @@
+calico_node_image_tag: v3.31.7-wlkn1
+
+coredns_image_tag: v1.15.0
+
+nginx_image_tag: 1.31.9-alpine
+
+upcloud_csi_node_image_tag: v2.5.0
+upcloud_csi_plugin_image_tag: v1.5.1
+upcloud_csi_attacher_image_tag: v3.4.0
+upcloud_csi_provisioner_image_tag: v3.1.0
+upcloud_csi_resizer_image_tag: v1.4.0
+upcloud_csi_snapshotter_image_tag: v6.3.2
