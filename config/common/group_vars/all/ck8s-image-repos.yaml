@@ -1,0 +1,16 @@
+elastisys_image_repo: 'ghcr.io/elastisys'
+
+calico_node_image_repo: '{{ elastisys_image_repo }}/calico/node'
+
+cinder_csi_plugin_image_repo: '{{ elastisys_image_repo }}/provider-os/cinder-csi-plugin'
+
+csi_attacher_image_repo: '{{ elastisys_image_repo }}/sig-storage/csi-attacher'
+csi_livenessprobe_image_repo: '{{ elastisys_image_repo }}/sig-storage/livenessprobe'
+csi_node_driver_registrar_image_repo: '{{ elastisys_image_repo }}/sig-storage/csi-node-driver-registrar'
+csi_provisioner_image_repo: '{{ elastisys_image_repo }}/sig-storage/csi-provisioner'
+csi_resizer_image_repo: '{{ elastisys_image_repo }}/sig-storage/csi-resizer'
+csi_snapshotter_image_repo: '{{ elastisys_image_repo }}/sig-storage/csi-snapshotter'
+
+local_volume_provisioner_image_repo: '{{ elastisys_image_repo }}/sig-storage/local-volume-provisioner'
+
+snapshot_controller_image_repo: '{{ elastisys_image_repo }}/sig-storage/snapshot-controller'

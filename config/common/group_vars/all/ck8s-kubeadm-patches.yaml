@@ -1,4 +1,4 @@
-kube_version: 1.36.6
+kube_version: 1.36.8
 etcd_version: 3.6.16
 kubeadm_patches:
   - target: kube-apiserver
@@ -7,7 +7,7 @@ kubeadm_patches:
       spec:
         containers:
         - name: kube-apiserver
-          image: registry.k8s.io/kube-apiserver:v1.36.6@sha256:c627b6c01a056b30feab4f277aecc0d690afab061f935615c0d67b32e39d7823
+          image: registry.k8s.io/kube-apiserver:v1.36.8@sha256:53c232344d9313d867f6d85dbc3d777e81afe16d03143e6e300a394b545ef0cf
 
   - target: kube-controller-manager
     type: strategic
@@ -15,7 +15,7 @@ kubeadm_patches:
       spec:
         containers:
         - name: kube-controller-manager
-          image: registry.k8s.io/kube-controller-manager:v1.36.6@sha256:8548e3b0aa48070c69535a13b5728e337d99176451ddd5656a8d5203dedb937b
+          image: registry.k8s.io/kube-controller-manager:v1.36.8@sha256:8f920f0c0da7bc5b31e0135a4894aa9e3c57b77a68838499ec2035c11ef8c1f6
 
   - target: kube-scheduler
     type: strategic
@@ -23,7 +23,7 @@ kubeadm_patches:
       spec:
         containers:
         - name: kube-scheduler
-          image: registry.k8s.io/kube-scheduler:v1.36.6@sha256:a3f959875bf26c1219e5aa33032c673aee9c394d4bc10a48b9b1ac5e5c819068
+          image: registry.k8s.io/kube-scheduler:v1.36.8@sha256:26efb6e760ab62325e2ae8f85098b1bab0808882e840c0771821deb816f5dc47
 
   - target: etcd
     type: strategic

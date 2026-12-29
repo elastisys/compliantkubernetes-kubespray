@@ -17,8 +17,10 @@ images_file_kubeadm="images-kubeadm.yaml"
 inventory_path="${here}/inventory.yaml"
 kubeadm_image_template_path="${here}/kubeadm-images.j2"
 kubeadm_patches_template_path="${here}/kubeadm-patches.yaml.j2"
+overrides_path="${here}/overrides.yaml"
 variable_prefixes_path="${here}/variable-prefixes.yaml"
 
+config_image_repos_path="${root}/config/common/group_vars/all/ck8s-image-repos.yaml"
 config_image_tags_path="${root}/config/common/group_vars/all/ck8s-image-tags.yaml"
 config_kubeadm_patches_path="${root}/config/common/group_vars/all/ck8s-kubeadm-patches.yaml"
 config_kube_proxy_image_path="${root}/config/ck8s-kube-proxy-image"
@@ -30,6 +32,9 @@ declare -a variable_files=(
   "${kubespray_path}/roles/kubespray_defaults/vars/main/checksums.yml"
   "${kubespray_path}/roles/kubernetes-apps/csi_driver/cinder/defaults/main.yml"
   "${kubespray_path}/roles/kubernetes-apps/csi_driver/upcloud/defaults/main.yml"
+  "${config_image_repos_path}"
+  "${config_kubeadm_patches_path}"
+  "${overrides_path}"
 )
 
 get_kubespray_version() {
@@ -46,20 +51,11 @@ _template_images_apps() {
     upcloud_csi_plugin_image)
       echo "${var_prefix}: \"ghcr.io/upcloudltd/upcloud-csi:{{ upcloud_csi_plugin_image_tag }}\""
       ;;
-    upcloud_csi_provisioner_image)
-      echo "${var_prefix}: \"registry.k8s.io/sig-storage/csi-provisioner:{{ upcloud_csi_provisioner_image_tag }}\""
-      ;;
-    upcloud_csi_attacher_image)
-      echo "${var_prefix}: \"registry.k8s.io/sig-storage/csi-attacher:{{ upcloud_csi_attacher_image_tag }}\""
-      ;;
-    upcloud_csi_resizer_image)
-      echo "${var_prefix}: \"registry.k8s.io/sig-storage/csi-resizer:{{ upcloud_csi_resizer_image_tag }}\""
-      ;;
-    upcloud_csi_snapshotter_image)
-      echo "${var_prefix}: \"k8s.gcr.io/sig-storage/csi-snapshotter:{{ upcloud_csi_snapshotter_image_tag }}\""
-      ;;
-    upcloud_csi_node_image)
-      echo "${var_prefix}: \"registry.k8s.io/sig-storage/csi-node-driver-registrar:{{ upcloud_csi_node_image_tag }}\""
+    upcloud_csi_*_image)
+      local component
+      component=$(echo "${var_prefix}" | sed -E 's/upcloud_csi_(.*)_image/\1/')
+      component="${component/"node"/"node_driver_registrar"}"
+      echo "${var_prefix}: \"{{ csi_${component}_image_repo }}:{{ ${var_prefix}_tag }}\""
       ;;
 
     cinder_csi_attacher_image | cinder_csi_provisioner_image | cinder_csi_resizer_image | cinder_csi_snapshotter_image | cinder_csi_livenessprobe_image)
